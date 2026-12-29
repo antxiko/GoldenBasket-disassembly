@@ -1,0 +1,400 @@
+{
+ "bios": {
+  "56": "FILVRM: llena un trozo de VRAM",
+  "5c": "LDIRVM: de la memoria a la VRAM",
+  "5f": "CHGMOD: cambia de pantalla",
+  "62": "CHGCLR: cambia los colores",
+  "141": "SNSMAT: una fila del teclado",
+  "d5": "GTSTCK: la palanca",
+  "d8": "GTTRIG: el disparo",
+  "1c": "CALSLT: llama a la BIOS"
+ },
+ "clase": {
+  "8c34": "mando",
+  "8c35": "mando",
+  "8c36": "mando",
+  "8c37": "mando",
+  "8aed": "mando",
+  "8e83": "lado",
+  "8ead": "fase",
+  "8e85": "balon",
+  "8c3b": "quien",
+  "8c3c": "quien"
+ },
+ "campo": {
+  "0": "marcas",
+  "1": "lado"
+ },
+ "enum": {
+  "tipo": {
+   "0": "jugador 1 del equipo 1",
+   "1": "jugador 2 del equipo 1",
+   "2": "jugador 3 del equipo 1",
+   "3": "jugador 4 del equipo 1",
+   "4": "jugador 5 del equipo 1",
+   "5": "jugador 1 del equipo 2",
+   "6": "jugador 2 del equipo 2",
+   "7": "jugador 3 del equipo 2",
+   "8": "jugador 4 del equipo 2",
+   "9": "jugador 5 del equipo 2",
+   "a": "el balon",
+   "b": "la canasta de la izquierda",
+   "c": "la canasta de la derecha",
+   "d": "el reloj",
+   "e": "la marca del 1",
+   "f": "la marca del 2"
+  },
+  "fase": {
+   "0": "el salto inicial",
+   "1": "se juega",
+   "2": "saca de banda el 1",
+   "3": "saca de banda el 2",
+   "4": "saca de fondo el 1",
+   "5": "saca de fondo el 2",
+   "6": "tiros libres del 1",
+   "7": "tiros libres del 2"
+  },
+  "balon": {
+   "0": "suelto",
+   "1": "lo lleva el 1",
+   "2": "lo lleva el 2",
+   "3": "pase del 1",
+   "4": "pase del 2",
+   "5": "tiro del 1",
+   "6": "tiro del 2",
+   "7": "rebote a la derecha",
+   "8": "rebote a la izquierda",
+   "9": "entra a la izquierda",
+   "a": "entra a la derecha",
+   "b": "salto entre dos"
+  },
+  "quien": {
+   "0": "el MSX",
+   "1": "el jugador 1",
+   "2": "el jugador 2",
+   "3": "el MSX, en la demo"
+  }
+ },
+ "bits": {
+  "mando": {
+   "0": "arriba",
+   "1": "abajo",
+   "2": "izquierda",
+   "3": "derecha",
+   "4": "disparo",
+   "6": "pausa",
+   "7": "abandonar"
+  },
+  "marcas": {
+   "7": "viva",
+   "6": "recien nacida",
+   "5": "no se pinta",
+   "2": "hay que quitarla"
+  },
+  "lado": {
+   "3": "ya ha empezado",
+   "2": "mira a la izquierda"
+  },
+  "tipo": {},
+  "estado": {}
+ },
+ "param": {
+  "763c": {
+   "A": "por cuanto",
+   "DE": "lo que se multiplica"
+  },
+  "8361": {
+   "A": "el byte",
+   "HL": "direccion de la VRAM"
+  },
+  "94b1": {
+   "HL": "la partitura del canal A",
+   "DE": "la del canal B",
+   "BC": "la del canal C"
+  },
+  "9518": {
+   "A": "en que canal",
+   "HL": "la partitura"
+  },
+  "8336": {
+   "A": "registro del PSG",
+   "C": "valor"
+  },
+  "825a": {
+   "HL": "que teclas"
+  },
+  "887c": {
+   "HL": "el numero",
+   "BC": "donde"
+  },
+  "7c06": {
+   "B": "linea",
+   "C": "columna"
+  },
+  "7bd9": {
+   "B": "linea",
+   "C": "columna"
+  },
+  "770a": {
+   "IX": "sus cinco bytes",
+   "IY": "su ficha"
+  },
+  "855a": {
+   "DE": "desde",
+   "HL": "hasta"
+  },
+  "834f": {
+   "IX": "que rutina"
+  },
+  "94e6": {
+   "HL": "el sonido"
+  },
+  "7c28": {
+   "B": "linea",
+   "C": "columna"
+  },
+  "8a2e": {
+   "A": "letra",
+   "B": "linea",
+   "C": "columna"
+  },
+  "7736": {
+   "L": "tipo"
+  },
+  "8a3e": {
+   "A": "la letra"
+  },
+  "9e24": {
+   "IY": "el texto"
+  },
+  "1dd6": {
+   "IY": "la animacion"
+  },
+  "9e94": {
+   "A": "la letra",
+   "DE": "donde"
+  },
+  "7579": {
+   "A": "su ancho",
+   "C": "ancho del otro",
+   "IY": "el otro"
+  },
+  "89f7": {
+   "IY": "el texto"
+  },
+  "82d3": {
+   "A": "que tecla"
+  },
+  "75e5": {
+   "L": "el numero"
+  },
+  "9dbf": {
+   "A": "entre cuanto",
+   "DE": "lo que se divide"
+  },
+  "7476": {
+   "IY": "la animacion"
+  },
+  "17d4": {
+   "IY": "la animacion"
+  },
+  "7480": {
+   "IY": "la animacion"
+  },
+  "188c": {
+   "A": "cual",
+   "DE": "la tabla"
+  },
+  "1dca": {
+   "DE": "a que Y",
+   "BC": "a que X"
+  },
+  "15f4": {
+   "HL": "uno",
+   "DE": "el otro"
+  },
+  "136b": {
+   "HL": "el aviso"
+  },
+  "897f": {
+   "HL": "el aviso"
+  },
+  "898e": {
+   "IX": "el aviso"
+  },
+  "89ab": {
+   "IX": "el recuadro"
+  },
+  "9c5c": {
+   "IY": "el texto"
+  },
+  "7655": {
+   "C": "cuantos cuadros"
+  },
+  "3705": {
+   "BC": "cuantas veces"
+  },
+  "8772": {
+   "HL": "el dibujo",
+   "B": "linea",
+   "C": "columna"
+  },
+  "1d9c": {
+   "IY": "el primero del equipo"
+  },
+  "1b6d": {
+   "IY": "desde que ficha",
+   "B": "cuantos"
+  },
+  "1c06": {
+   "IY": "el primero del equipo"
+  },
+  "1796": {
+   "IY": "el balon"
+  },
+  "159d": {
+   "IY": "el otro"
+  },
+  "15ad": {
+   "IY": "el otro"
+  },
+  "764e": {
+   "C": "el numero"
+  },
+  "8261": {
+   "HL": "que teclas"
+  },
+  "82a2": {
+   "A": "que palanca"
+  },
+  "1b28": {
+   "A": "quien los ha metido"
+  },
+  "8965": {
+   "A": "con que",
+   "DE": "donde",
+   "BC": "cuantos bytes"
+  },
+  "8964": {
+   "DE": "donde",
+   "BC": "cuantos bytes"
+  },
+  "9df4": {
+   "HL": "el simbolo",
+   "E": "linea",
+   "C": "columna"
+  },
+  "197e": {
+   "A": "el rumbo",
+   "E": "cuantos pasos en Y",
+   "D": "cuantos en X"
+  },
+  "76e9": {
+   "A": "desde que ficha"
+  },
+  "7e5b": {
+   "HL": "el final",
+   "B": "cuantas veces",
+   "DE": "con que"
+  },
+  "882f": {
+   "A": "con que"
+  },
+  "884a": {
+   "A": "el color"
+  },
+  "7c24": {
+   "B": "linea",
+   "C": "columna"
+  },
+  "1e52": {
+   "A": "quien lleva el equipo"
+  },
+  "1e9a": {
+   "A": "quien lleva el equipo"
+  },
+  "1ee7": {
+   "A": "quien lleva el equipo"
+  },
+  "1f41": {
+   "A": "quien lleva el equipo"
+  },
+  "1f7c": {
+   "A": "quien lleva el equipo"
+  },
+  "1f89": {
+   "A": "quien lleva el equipo"
+  },
+  "2022": {
+   "A": "quien lleva el equipo"
+  },
+  "204e": {
+   "A": "quien lleva el equipo"
+  },
+  "20cd": {
+   "A": "quien lleva el equipo"
+  },
+  "20fd": {
+   "A": "quien lleva el equipo"
+  },
+  "2122": {
+   "A": "quien lleva el equipo"
+  },
+  "2138": {
+   "A": "quien lleva el equipo"
+  },
+  "216d": {
+   "A": "quien lleva el equipo"
+  },
+  "217e": {
+   "A": "quien lleva el equipo"
+  },
+  "21a7": {
+   "A": "quien lleva el equipo"
+  }
+ },
+ "deja": {
+  "74cb": {
+   "A": "numero al azar"
+  },
+  "763c": {
+   "HL": "el producto"
+  },
+  "7c06": {
+   "DE": "direccion de la VRAM"
+  },
+  "7bd9": {
+   "DE": "direccion en el cuadro"
+  },
+  "825a": {
+   "A": "las teclas"
+  },
+  "8a3e": {
+   "HL": "su dibujo"
+  },
+  "9dbf": {
+   "C": "el resto"
+  },
+  "15f4": {
+   "A": "el resultado: 0, 1 o 0xFF"
+  },
+  "156a": {
+   "A": "el campo"
+  },
+  "188c": {
+   "DE": "los dos primeros",
+   "BC": "los otros dos"
+  },
+  "1b6d": {},
+  "1d6c": {
+   "A": "la postura"
+  },
+  "1d84": {
+   "A": "la postura"
+  },
+  "130d": {
+   "IX": "la lista",
+   "B": "cuantos"
+  }
+ }
+}

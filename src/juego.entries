@@ -1,0 +1,83 @@
+0x0103  # la entrada del juego
+0x0279  # el estado inicial, en 0x011F
+0x043A  # opcion del menu 0x0F92
+0x0445  # opcion del menu 0x0FEB
+0x0454  # opcion del menu 0x0FEB
+0x0464  # opcion del menu 0x0FEB
+0x0475  # opcion del menu 0x0F92
+0x0480  # opcion del menu 0x1022
+0x048B  # opcion del menu 0x1022
+0x0496  # opcion del menu 0x102D
+0x049E  # opcion del menu 0x102D
+0x04A5  # opcion del menu 0x102D
+0x04B0  # opcion del menu 0x103C
+0x04B8  # opcion del menu 0x103C
+0x04BF  # opcion del menu 0x103C
+0x04CA  # opcion del menu 0x0F92
+0x0592  # opcion del menu 0x0F92
+0x05B5  # tipo 10
+0x06A7  # estado, de la tabla 0x7FBA
+0x06C5  # estado, de la tabla 0x7FBA
+0x06F9  # estado, de la tabla 0x7FBA
+0x0700  # estado, de la tabla 0x7FBA
+0x07CF  # estado, de la tabla 0x7FBA
+0x07D6  # estado, de la tabla 0x7FBA
+0x0850  # estado, de la tabla 0x7FBA
+0x08CA  # estado, de la tabla 0x7FBA
+0x0958  # estado, de la tabla 0x7FBA
+0x09EE  # estado, de la tabla 0x7FBA
+0x0A90  # estado, de la tabla 0x7FBA
+0x0B33  # estado, de la tabla 0x7FBA
+0x21DC  # tipo 11
+0x21DD  # estado, de la tabla 0x7FD2
+0x21F1  # estado, de la tabla 0x7FD2
+0x220A  # estado, de la tabla 0x7FD2
+0x220B  # tipo 12
+0x220C  # estado, de la tabla 0x7FD8
+0x2220  # estado, de la tabla 0x7FD8
+0x2239  # estado, de la tabla 0x7FD8
+0x233D  # tipo 0
+0x2376  # estado, de la tabla 0x7FA6
+0x23A1  # estado, de la tabla 0x7FA6
+0x2619  # estado, de la tabla 0x7FA6
+0x2A54  # estado, de la tabla 0x7FA6
+0x2A9E  # estado, de la tabla 0x7FA6
+0x2C38  # tipo 5
+0x2C71  # estado, de la tabla 0x7FB0
+0x2C9C  # estado, de la tabla 0x7FB0
+0x2F18  # estado, de la tabla 0x7FB0
+0x3353  # estado, de la tabla 0x7FB0
+0x33A1  # estado, de la tabla 0x7FB0
+0x353F  # tipo 13
+0x3544  # estado, de la tabla 0x7FDE
+0x358C  # estado, de la tabla 0x7FDE
+0x365D  # estado, de la tabla 0x7FDE
+0x36CC  # estado, de la tabla 0x7FDE
+0x3713  # tipo 14
+0x3718  # estado, de la tabla 0x7FE6
+0x371E  # estado, de la tabla 0x7FE8
+0x7D6F  # un pintor, de la tabla 0x7D20
+0x7D84  # un pintor, de la tabla 0x7D20
+0x7D9A  # un pintor, de la tabla 0x7D20
+0x7DB5  # un pintor, de la tabla 0x7D20
+0x7DD1  # un pintor, de la tabla 0x7D20
+0x7DEC  # un pintor, de la tabla 0x7D20
+0x7E08  # un pintor, de la tabla 0x7D20
+0x7E25  # un pintor, de la tabla 0x7D20
+0x81F0  # la interrupcion (0x0038), que se pone en 0x850D
+0x8222  # el gancho H.TIMI, que se pone en 0x8504
+0x8223  # lo del gancho, cuando 0x8549 quita el ret de 0x8222
+0x96F1  # orden 6 de la partitura
+0x9763  # orden 1 de la partitura
+0x9773  # orden 5 de la partitura
+0x977E  # orden 7 de la partitura
+0x9790  # orden 8 de la partitura
+0x97A2  # orden 9 de la partitura
+0x97AE  # orden 13 de la partitura
+0x97C3  # orden 10 de la partitura
+0x9802  # orden 11 de la partitura
+0x980F  # orden 12 de la partitura
+0x983D  # orden 3 de la partitura
+0x9857  # orden 2 de la partitura
+0x9860  # orden 4 de la partitura
+0x987B  # orden 0 de la partitura

@@ -1,0 +1,295 @@
+0038 la interrupcion del Z80
+0039 la interrupcion, la direccion
+011f la rutina de cada imagen
+0121 donde se monta la pantalla
+012b los dibujos de las cifras
+017b los dibujos de las letras
+0123 el dibujo del espacio
+0be3 alto y ancho de cada tipo
+0c01 la ficha del balon
+0c06 las fichas del partido
+0c53 anda con el balon, a la derecha
+0c59 anda, a la derecha
+0c5f quieto, a la derecha
+0c65 bota parado, a la derecha
+0c6b los sitios del salto inicial
+0c93 los pasos por rumbo
+0ccb a quien marca cada uno
+0cf3 las posturas de la primera parte
+0d07 las posturas de la segunda
+0d1b los sitios de salida
+0d43 los sitios de ataque
+0de3 la linea de tres de la derecha
+0de9 la linea de tres de la izquierda
+0def la linea de fondo, segun la Y
+0e13 sitios del tiro libre del 1, quien ataca
+0e27 sitios del tiro libre del 1, quien defiende
+0e3b sitios del tiro libre del 2, quien defiende
+0e4f sitios del tiro libre del 2, quien ataca
+0e63 sitios del saque de fondo del 1, quien ataca
+0e77 sitios del saque de fondo del 1, quien defiende
+0e8b sitios del saque de fondo del 2, quien ataca
+0e9f sitios del saque de fondo del 2, quien defiende
+0eb3 sitios de banda, arriba a la izquierda, quien saca
+0ec7 sitios de banda, arriba a la izquierda, quien defiende
+0edb sitios de banda, arriba a la derecha, quien saca
+0eef sitios de banda, arriba a la derecha, quien defiende
+0f03 sitios de banda, abajo a la izquierda, quien saca
+0f17 sitios de banda, abajo a la izquierda, quien defiende
+0f2b sitios de banda, abajo a la derecha, quien saca
+0f3f sitios de banda, abajo a la derecha, quien defiende
+0f53 las teclas de los menus
+0f5e las teclas del 1
+0f5f las teclas del 1, desde la primera
+0f6d las teclas del 2
+0f6e las teclas del 2, desde la primera
+0f78 el recuadro del menu
+0f92 el menu principal
+0feb el menu de jugadores
+1022 el menu de controles
+102d el menu del jugador 1
+103c el menu del jugador 2
+109c AMATEUR
+10ab PROFESIONAL
+10ba N B A
+10c9 donde va la dificultad
+10cf las cifras de la dificultad
+10e3 MINUTOS
+10ee donde van los minutos
+10f4 las cifras de los minutos
+1108 los nombres de las cinco teclas
+1283 FUERA
+1287 CAMPO ATRAS
+128b 30 SEGUNDOS
+128f DOBLES
+1293 PERSONAL
+1297 DESCANSO
+129b FINAL
+129f GANA EL EQUIPO LOCAL
+12a3 GANA EL EQUIPO VISITANTE
+12a7 HAN RESULTADO EMPATADOS
+19e0 lo que falta en X
+19e2 lo que falta en Y
+19e4 lo que falta en el eje mas largo
+19e6 lo que falta en el mas corto
+19e8 el paso en X
+19ea el paso en Y
+3754 la altura del balon, en su figura
+6d28 el primer dibujo del menu
+6e14 el segundo dibujo del menu
+7432 los dibujos de la pista
+7747 marcas de la ventana
+7748 columna donde se quiere al balon
+7749 la columna, yendo a la izquierda
+774a fila donde se quiere al balon
+774b la fila, yendo hacia arriba
+774c X de la ventana
+774e Y de la ventana
+7750 a quien sigue la ventana: el balon
+7756 tope de la ventana por la izquierda
+7758 tope de la ventana por arriba
+775a tope de la ventana por la derecha
+775c tope de la ventana por abajo
+7762 las listas de la pista
+776c la lista de fichas que se crea
+7770 columna de la ventana en la pantalla
+7772 linea de la ventana en la pantalla
+7774 ancho de la ventana
+7776 alto de la ventana
+7d20 las ocho rutinas de pintar
+7e78 la pila, guardada en la propia instruccion
+7e7b y la que la recupera
+7eb5 a donde se entra en la tira de LDI
+7f25 el final de la tira de LDI
+7f26 los ocho bytes de cada tipo
+7f2c los ocho bytes de cada tipo, desde la tabla de posturas
+81e0 el color de cada tipo
+8222 el ret del gancho
+831b las filas del teclado
+8324 el teclado, fila a fila
+832e un bit por tecla
+84e8 los colores del cuadro
+8768 el final de los colores del cuadro
+8ad5 la ranura de la RAM
+8ad6 los colores del trozo de pista
+8ad8 donde van los colores en el cuadro
+8ada si cae en media columna
+8adb si es de un trozo de pista
+8adc si empieza en media columna
+8add el color, o donde estan
+8adf si cada celda lleva su color
+8ae0 puntos que se quedan fuera por la izquierda
+8ae2 lineas que se quedan fuera por arriba
+8ae4 lo que se salta de los colores
+8ae8 ancho del dibujo, en puntos
+8aea alto del dibujo
+8aec ancho del dibujo, en medias columnas
+8aed las teclas del menu
+8af3 se deja a medias la vuelta por las fichas
+8af4 la semilla del azar
+8af6 donde va la letra
+8af9 su X, antes de moverse
+8afb su Y, antes de moverse
+8afd alto del que se mira
+8afe ancho del que se mira
+8b05 cuadros que van pasando
+8b06 el numero, en cinco cifras
+8b1c X de la esquina de la ventana
+8b1e Y de la esquina de la ventana
+8b28 columna donde se pinta, en puntos
+8b2a linea donde se pinta
+8b2c ancho que se ve
+8b2e alto que se ve
+8b30 va del reves
+8b31 marca que nadie mira
+8b32 con que tinta va: 0 o 4
+8b33 la X de lo que se pinta
+8b35 la Y de lo que se pinta
+8be7 cuantos hay en la lista de pintar
+8be8 la lista de pintar
+8c31 el color de los recuadros
+8c32 si ya se ve la pista
+8c33 si ya se han puesto los valores del principio
+8c34 el mando del 1
+8c35 el mando del 2
+8c36 el mando del 1, en la imagen anterior
+8c37 el mando del 2, en la imagen anterior
+8c38 si el 1 juega con teclas
+8c39 si el 2 juega con teclas
+8c3a si juegan dos
+8c3b quien lleva el equipo 1
+8c3c quien lleva el equipo 2
+8c3d un byte que nadie escribe
+8c3e la dificultad
+8c3f los minutos de cada parte
+8c40 la marca de antes de las fichas
+8c41 las fichas, a cero
+8c62 la ficha del primero del equipo 1
+8d0c la ficha del primero del equipo 2
+8db6 la canasta de la izquierda
+8dc2 la Y de la canasta de la izquierda
+8dc4 la X de la canasta de la izquierda
+8dd8 la canasta de la derecha
+8de4 la Y de la canasta de la derecha
+8de6 la X de la canasta de la derecha
+8e82 la ficha del balon
+8e83 las marcas del balon
+8e85 donde esta el balon
+8e87 cuenta de la canasta que entra
+8e8a velocidad del balon en X
+8e8b velocidad del balon en Y
+8e8e Y del balon
+8e90 X del balon
+8e95 altura del balon
+8ea0 lo que le falta por caer
+8ea1 lo que sube en el bote
+8ea2 si ahora sube o baja
+8ea4 la marca de despues de las fichas
+8ea6 cuenta atras que nadie pone
+8ea7 si hay un aviso
+8ea8 el aviso pendiente
+8eac un dato apartado
+8ead en que esta el juego
+8eae si el tiro entra
+8eaf los puntos del tiro
+8eb0 tiros libres que van
+8eb1 pases que lleva el MSX
+8eb2 pases que quiere dar antes de tirar
+8eb3 quien lleva el balon
+8eb5 a quien va el pase
+8eb7 el companero bajo el aro
+8eb9 los puntos del local
+8eba los puntos del visitante
+8ebb que parte es
+8ebc los minutos
+8ebd los segundos
+8ebe lo que queda de los treinta segundos
+8ebf donde estaba el balon hace un segundo
+8ec0 cuenta antes de cada tiro libre
+8ec1 si vale el mando
+8ec2 cuenta antes de volver a robar
+8ec3 en que campo estaba
+8ec4 el que lleva el jugador 1
+8ec6 el que lleva el jugador 2
+8ec8 si se ha salido, y por donde
+8ec9 cuenta desde que salio
+8eca X por donde salio
+8ecc Y por donde salio
+8ece X del otro
+8ed0 Y del otro
+8ed2 X suya
+8ed4 Y suya
+8ed6 lo que los separa en X
+8ed8 lo que los separa en Y
+8eda hacia que lado, en X
+8edb hacia que lado, en Y
+8edc el rumbo
+8edd la distancia
+8edf el mas cercano
+8ee1 la distancia del mas cercano
+8ee3 las distancias a los suyos
+8f03 hacia donde apunta el mando
+8f05 la distancia del elegido
+8f06 0xFF si no pasa a nadie
+8f07 a quien se la pasa
+8f09 el margen para alcanzar el balon
+8f0a cuenta de espera en el saque
+8f0b la opcion elegida
+8f0c el menu que hay
+8f0e si ya se juega
+8f0f el numero que se elige
+8f10 el menu de antes
+8f11 el final de las variables
+8f12 el panel de arriba
+9394 la tabla de dar la vuelta
+9494 las rutinas de las ordenes de musica
+94b0 una envolvente vacia
+9885 los periodos de las notas
+98ae donde empieza cada octava
+98b7 el canal A de la musica
+98b8 el canal A, desde el segundo byte
+98d0 el canal B de la musica
+98e9 el canal C de la musica
+9902 la pila del canal A
+9916 la pila del canal B
+992a la pila del canal C
+993e la mezcla del PSG
+993f periodo del ruido, si ha cambiado
+9940 que canal se esta llevando
+9941 la musica, voz A
+9972 la musica, voz B
+999d la musica, voz C
+99e5 el silencio
+99e7 el bote
+99f9 el balon en el aro
+9a11 canasta
+9a31 la red, o el principio
+9a5d el silbato
+9a67 el robo
+9d12 el cursor de la clave
+9d14 el cursor borrado
+9d16 los diez simbolos
+9d2a donde va cada simbolo
+9d52 el simbolo donde esta el cursor
+9d53 cuantos simbolos van puestos
+9d54 el numero de version de la clave: 3
+9d56 la fila de la tarjeta
+9d58 la columna de la tarjeta
+9d5a los cuatro simbolos que tocan
+9d5e los cuatro simbolos puestos
+9d62 INTRODUZCA LA CLAVE DE ACCESO
+9d83 FILA
+9d90 la letra de la fila, en su texto
+9d92 COLUMNA
+9d9f la cifra de la columna, en su texto
+9da1 USE LAS TECLAS DEL CURSOR
+9e9a donde va la letra
+9e9c el color de la letra
+9e9d las teclas de la clave
+9f00 la tabla de dar la vuelta, copiada
+a000 el cuadro
+f3e0 RG1SAV: el registro 1 del VDP
+f3eb BDRCLR: el color del borde
+fcc0 EXPTBL: la ranura de la BIOS
+fd9f H.TIMI: el gancho de la interrupcion
+fda0 H.TIMI, la direccion

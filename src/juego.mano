@@ -1,0 +1,890 @@
+# Golden Basket: lo escrito a mano
+L 0x0103 arranca El Z80 a punto, la clave y la primera partida
+L 0x0110 otra_partida Aqui se vuelve al acabar y al abandonar
+L 0x0116 vuelta Llama una y otra vez a la rutina de cada imagen
+L 0x011B salta_al_estado Salta a la rutina que diga 0x011F
+L 0x0253 empieza El menu, el marcador a cero y todos en su sitio
+L 0x0279 una_imagen Los mandos, la pausa, y todo lo que se mueve
+L 0x0291 nada Un ret: no hace nada
+L 0x0292 borra_variables Las del partido, a cero
+L 0x02A6 valores_del_principio Un jugador, cuatro minutos y la dificultad mas baja, solo al cargar
+L 0x02C7 borra_fichas Las fichas de los que se mueven, a cero, con sus dos marcas
+L 0x02DD mira_pausa La tecla de abandonar y la de pausa
+L 0x02F0 espera_soltar Hasta que se suelte la pausa
+L 0x02FB espera_pausa Hasta que se vuelva a pulsar
+L 0x0306 calla Los tres canales, en silencio
+L 0x0312 musica_del_principio Las tres voces de la musica
+L 0x031E vuelve_al_menu En la segunda parte, los mandos vuelven a su equipo
+L 0x0336 menu_y_marcador La musica, los menus y el marcador
+L 0x0352 los_menus Hasta que se elige JUEGA 1, JUEGAN 2 o MODO DEMO
+L 0x0360 un_menu Pinta el que toca y espera una orden
+L 0x038F pinta_opciones Cada opcion, con el cursor delante de la elegida
+L 0x03CE rutina_de_la_opcion HL, la que toca a la opcion A
+L 0x03F7 mueve_la_opcion Arriba, abajo o disparo
+L 0x0424 elige_opcion Salta a su rutina
+L 0x042F pon_menu_principal El primero de todos
+L 0x043A menu_jugadores JUEGA 1, JUEGAN 2 o MODO DEMO
+L 0x0445 juega_uno El jugador 1 contra el MSX
+L 0x0454 juegan_dos Un equipo cada uno
+L 0x0464 modo_demo El MSX contra el MSX, a veinte minutos
+L 0x0475 menu_controles JUGADOR 1 o JUGADOR 2
+L 0x0480 menu_jugador_1 TECLADO, JOYSTIK 1 o REDEFINE
+L 0x048B menu_jugador_2 TECLADO, JOYSTIK 2 o REDEFINE
+L 0x0496 teclado_1 El jugador 1, con teclas
+L 0x049E palanca_1 El jugador 1, con palanca
+L 0x04A5 redefine_1 Pide sus cinco teclas
+L 0x04B0 teclado_2 El jugador 2, con teclas
+L 0x04B8 palanca_2 El jugador 2, con palanca
+L 0x04BF redefine_2 Pide sus cinco teclas
+L 0x04CA pide_numero DIFICULTAD o TIEMPO: un numero del 0 al 9
+L 0x04DC elige_numero Arriba, abajo y disparo
+L 0x050C numero_elegido Lo pasa a dificultad, de 50 a 140, o a minutos, de 2 a 20
+L 0x053B pinta_numero AMATEUR, PROFESIONAL o N B A; o los minutos
+L 0x0592 a_jugar Calla la musica y empieza la primera parte
+L 0x05A1 pinta_los_dibujos Los dos del menu
+L 0x05B5 t_balon Mira si se ha salido, mientras se juega
+L 0x05E8 balon_se_sale Por la banda o por el fondo
+L 0x0621 balon_por_el_fondo Lo mismo, con las lineas de fondo
+L 0x064A aparta_del_fondo El saque, fuera de la pista
+L 0x0662 fuera FUERA, y saca el otro equipo
+L 0x06A7 balon_suelto Nadie lo tiene
+L 0x06C5 balon_del_1 Lo lleva uno del equipo 1
+L 0x06C9 sigue_a_quien_lo_lleva El balon, donde este su jugador
+L 0x06F9 balon_del_2 Lo lleva uno del equipo 2
+L 0x0700 pase_del_1 Va de uno a otro del equipo 1
+L 0x0704 vuela_el_pase Hacia quien lo recibe, o recto si no hay nadie
+L 0x07CF pase_del_2 Va de uno a otro del equipo 2
+L 0x07D6 tiro_del_1 Hacia la canasta de la derecha
+L 0x0850 tiro_del_2 Hacia la canasta de la izquierda
+L 0x08CA rebote_a_la_derecha Cae a un sitio al azar, a la derecha
+L 0x0958 rebote_a_la_izquierda Cae a un sitio al azar, a la izquierda
+L 0x09EE entra_a_la_izquierda Canasta del equipo 2: los puntos, y a sacar
+L 0x0A90 entra_a_la_derecha Canasta del equipo 1: los puntos, y a sacar
+L 0x0B1F ventana_al_principio La ventana, al principio del nivel
+L 0x0B33 salto_entre_dos El balon sube y baja en el centro
+L 0x0B9A bota Los botes, cada vez mas bajos
+L 0x0BD1 altura_del_balon Lo que se separa el balon de su sombra
+L 0x12AB pinta_la_pista Los trozos que se ven en esta parte
+L 0x12C4 pinta_un_trozo Su dibujo, su X y su Y
+L 0x130D trozos_que_se_ven IX, la lista de este trozo de pista
+L 0x1328 pisa_la_banda Arriba o abajo, segun donde este
+L 0x1335 postura_segun_direccion Suma 48, 96, 144 o 192 a la postura, segun hacia donde va
+L 0x136B pon_aviso Un cartel: FUERA, DOBLES...
+L 0x1377 ensenia_el_aviso El cartel pendiente, y espera
+L 0x1394 todos_abajo Los diez jugadores, con los pies en el suelo
+L 0x13AA pinta_minutos En el marcador
+L 0x13B4 pinta_segundos En el marcador
+L 0x13BE pinta_treinta_segundos Lo que queda de posesion
+L 0x13C8 pinta_la_parte Primera o segunda
+L 0x13D5 dos_cifras_del_marcador Un numero de dos cifras
+L 0x13DE mira_al_companero El que pasa se vuelve hacia quien recibe
+L 0x141C salta_a_por_el Un salto con los brazos arriba
+L 0x1436 espera_quieto Parado, mirando a donde miraba
+L 0x143E sitios_del_saque_1 Los de quien saca de banda, segun donde este
+L 0x144D elige_sitios_1 Uno de los cuatro repartos
+L 0x146C sitios_del_saque_2 Los de quien defiende el saque de banda
+L 0x147B elige_sitios_2 Uno de los cuatro repartos
+L 0x149A con_mando_si_ataca El mando vale si lleva el balon
+L 0x14AA esta_en_su_sitio Acarreo si esta en uno de sus ocho sitios
+L 0x1507 otro_sitio Uno de sus ocho sitios, al azar
+L 0x154B al_borde_de_la_banda El balon, a la linea de banda; y suena el silbato
+L 0x156A en_que_campo 0 en el propio, 1 en el del contrario
+L 0x1585 apunta_el_campo El campo en que esta
+L 0x158C ha_vuelto_atras Acarreo si ha pasado del campo contrario al suyo
+L 0x159D misma_linea Z si tienen la misma Y
+L 0x15AD estan_de_cara Acarreo si se miran el uno al otro
+L 0x15D4 tiros_libres El balon, a la linea del tiro libre del otro equipo
+L 0x15D7 balon_al_tiro_libre 0x0400 o 0x0518 de X; y suena el silbato
+L 0x15F4 compara A: 0 si HL es DE, 1 si es mayor, 0xFF si es menor
+L 0x1607 es_de_tres Acarreo si el tiro vale tres
+L 0x166B fuera_por_el_fondo Sin acarreo si se ha salido por el fondo
+L 0x16BE en_su_sitio_del_libre_1 Acarreo si estan todos, para el tiro libre del equipo 1
+L 0x16D0 en_su_sitio_del_libre_2 Acarreo si estan todos, para el tiro libre del equipo 2
+L 0x16E2 estan_en_su_sitio De B jugadores, uno a uno
+L 0x171B companero_bajo_el_aro Acarreo si hay otro del equipo bajo la canasta
+L 0x175F bajo_el_aro Acarreo si esta a menos de 24 puntos de la canasta
+L 0x177F cerca_por_el_fondo Acarreo si esta casi debajo y en la misma linea
+L 0x1796 toca_el_balon Acarreo si lo alcanza
+L 0x17C7 mira_al_balon Se vuelve hacia el lado del balon
+L 0x17D4 anima_segun_lado Tres bytes mas alla si mira a la izquierda
+L 0x17E3 anda_hacia Pone la velocidad segun las cuatro direcciones
+L 0x180D decide_y_anda El mando, si lo lleva una persona; si no, hacia su destino
+L 0x1887 paso_de_ocho Ocho puntos por imagen
+L 0x188C cuatro_bytes_de DE y BC, la entrada A de la tabla DE
+L 0x189A sitios_de_los_dos El suyo y el del otro
+L 0x18BF sitios_corregidos Lo mismo, contando B y C
+L 0x18D5 rumbo_y_distancia A que lado queda, y a cuanto
+L 0x18DB distancia_a A cuanto esta, sumando X e Y
+L 0x18E1 separacion_en_x Y hacia que lado
+L 0x18FE separacion_en_y Y hacia que lado
+L 0x191B suma_las_dos La distancia, X mas Y
+L 0x192D rumbo Una de ocho direcciones, u 8 si esta encima
+L 0x197E sitio_a_unos_pasos DE y BC, el sitio a unos pasos en ese rumbo
+L 0x19EC dos_pasos Dos pasos de linea recta
+L 0x19EF un_paso_en_recta Hacia su destino, en linea recta; acarreo si ha llegado
+L 0x1B28 suma_puntos En el marcador de quien los ha metido
+L 0x1B6D el_mas_cercano La ficha de IY en adelante que esta mas cerca
+L 0x1B99 altura_del_salto Separa al jugador de su sombra
+L 0x1BDA direcciones_del_mando B y C, hacia donde apunta
+L 0x1C06 distancias_a_los_suyos A cada companero: de que lado y a cuanto
+L 0x1C20 apunta_uno Su ficha, el lado y la distancia
+L 0x1C62 signos_del_mando C, el lado en X; B, el lado en Y
+L 0x1CA8 busca_companero El mas cercano en la direccion del mando
+L 0x1D27 desde_lejos Acarreo si tira desde su propio campo
+L 0x1D37 campo_izquierdo Acarreo si esta a la izquierda del centro
+L 0x1D48 mitad_de_arriba Acarreo si esta en la mitad de arriba
+L 0x1D55 dentro_a_lo_ancho Acarreo si esta entre las dos bandas
+L 0x1D6C postura_de_tiro_1 Segun desde donde tira el equipo 1
+L 0x1D84 postura_de_tiro_2 Segun desde donde tira el equipo 2
+L 0x1D9C soy_el_mas_cercano Z si es el del equipo que esta mas cerca del balon
+L 0x1DB3 va_a_por_el_balon Con el mando, si se esta jugando
+L 0x1DCA va_a Hacia la Y de DE y la X de BC
+L 0x1DD6 anda Un paso, y la postura que toca
+L 0x1DF6 anda_con_el_balon Lo mismo, botando; y suena el bote
+L 0x1E26 alcanza_el_balon Acarreo si lo toca
+L 0x1E32 alcanza_el_balon_ajeno Lo mismo, con mas margen
+L 0x1E4E no Sin acarreo
+L 0x1E50 si_ Con acarreo
+L 0x1E52 toca_en_el_salto Quien da al balon en el salto entre dos
+L 0x1E9A corta_el_pase Decide si salta a por un pase del otro equipo
+L 0x1EE7 quiere_tirar Decide si salta para tirar
+L 0x1F41 quiere_pasar Decide si pasa el balon
+L 0x1F7C a_quien_pasa Elige a quien, el MSX o el mando
+L 0x1F89 a_quien_saca Lo mismo, en un saque
+L 0x2022 suelta_el_tiro Decide si suelta ya el balon
+L 0x204E va_a_entrar Los puntos que vale el tiro, y si entra
+L 0x20CD empieza_el_libre Decide si empieza el tiro libre
+L 0x20FD suelta_el_libre Decide si suelta el tiro libre
+L 0x2122 intenta_robar El MSX, segun la dificultad
+L 0x2138 quiere_robar El jugador, con el boton recien pulsado
+L 0x216D que_defienda_solo Acarreo si lo lleva el MSX
+L 0x217E pasaria_atras Acarreo si el MSX iba a pasar a su propio campo
+L 0x21A7 salta_al_rebote Decide si salta a por un balon alto
+L 0x21C7 nadie_marcado Todavia no se sabe a quien lleva cada jugador
+L 0x21DA nada_2 Un ret: no hace nada
+L 0x21DC t_canasta_1 Un ret: la canasta no hace nada de siempre
+L 0x21DD red_1_quieta Hasta que entra un tiro en la canasta de la izquierda
+L 0x21F1 red_1_se_mueve La red, y su sonido
+L 0x220A red_1_nada Un ret: no hace nada
+L 0x220B t_canasta_2 Un ret: la canasta no hace nada de siempre
+L 0x220C red_2_quieta Hasta que entra un tiro en la canasta de la derecha
+L 0x2220 red_2_se_mueve La red, y su sonido
+L 0x2239 red_2_nada Un ret: no hace nada
+L 0x223A ataca_o_vuelve En su campo, a su sitio de salida; en el otro, de un sitio a otro
+L 0x2250 ronda_sus_sitios De uno de sus ocho sitios a otro
+L 0x2269 lo_lleva_mi_par Z si el balon lo tiene el que le toca marcar
+L 0x2279 soy_el_que_mas_cerca_esta Z si, de los que defienden, es el mas cercano al balon
+L 0x228B marca_a_su_par Se pone entre el y el balon
+L 0x22F6 se_pega_a_quien_lo_lleva A 24 puntos por delante
+L 0x233D t_jugador_1 De que se ocupa cada uno del equipo 1
+L 0x2376 salida_1 El equipo 1, a sus sitios del salto inicial
+L 0x23A1 libre_1 El balon no es de nadie, o va por el aire
+L 0x245C salta_en_el_centro_1 Sube a por el salto entre dos
+L 0x249C baja_del_salto_1 Y espera
+L 0x24B9 pasan_los_mios_1 Si es para el, lo coge
+L 0x250A pasan_los_otros_1 Si esta cerca, intenta cortarlo
+L 0x254E balon_a_la_vista_1 El mas cercano va a por el
+L 0x25D1 libre_a_favor_1 A su sitio, para tirar el tiro libre
+L 0x2601 libre_en_contra_1 A su sitio, para defender el tiro libre
+L 0x2619 con_balon_1 El del equipo 1 que lo lleva
+L 0x265D juega_el_balon_1 Tira, pasa o anda
+L 0x2786 sube_a_tirar_1 Cuatro puntos mas alto cada imagen
+L 0x27EA baja_sin_tirar_1 Si cae con el balon, DOBLES
+L 0x2832 acaba_de_pasar_1 Los brazos por delante, cuatro imagenes
+L 0x284E acaba_de_sacar_1 Y empieza el juego
+L 0x286F va_al_aro_1 Mate o bandeja: hasta la canasta
+L 0x2906 baja_del_aro_1 Hasta el suelo
+L 0x291B saca_1 Elige a quien, y saca
+L 0x298F bota_antes_del_libre_1 Hasta que se decide a tirar
+L 0x29CF tira_el_libre_1 Tres imagenes: solo entra en la segunda
+L 0x2A25 tira_de_lejos_1 Desde su propio campo
+L 0x2A54 ataca_1 El equipo 1, con el balon en manos de otro companero
+L 0x2A9E defiende_1 El equipo 1, con el balon en manos del otro equipo
+L 0x2AC1 defiende_jugando_1 Robar, marcar o ir a por el
+L 0x2BEC defiende_la_banda_1 Los sitios contra el saque de banda
+L 0x2BFD defiende_el_fondo_1 Los sitios contra el saque de fondo
+L 0x2C0E espera_el_libre_1 Quieto en la banda
+L 0x2C1A vuelve_a_su_campo_1 A su sitio, un rato
+L 0x2C38 t_jugador_2 De que se ocupa cada uno del equipo 2
+L 0x2C71 salida_2 El equipo 2, a sus sitios del salto inicial
+L 0x2C9C libre_2 El balon no es de nadie, o va por el aire
+L 0x2D57 salta_en_el_centro_2 Sube a por el salto entre dos
+L 0x2D97 baja_del_salto_2 Y espera
+L 0x2DB4 pasan_los_mios_2 Si es para el, lo coge
+L 0x2E05 pasan_los_otros_2 Si esta cerca, intenta cortarlo
+L 0x2E49 balon_a_la_vista_2 El mas cercano va a por el
+L 0x2ECC libre_a_favor_2 A su sitio, para tirar el tiro libre
+L 0x2EFE libre_en_contra_2 A su sitio, para defender el tiro libre
+L 0x2F18 con_balon_2 El del equipo 2 que lo lleva
+L 0x2F5C juega_el_balon_2 Tira, pasa o anda
+L 0x3085 sube_a_tirar_2 Cuatro puntos mas alto cada imagen
+L 0x30E9 baja_sin_tirar_2 Si cae con el balon, DOBLES
+L 0x311F pozo_acabado La zona siguiente
+L 0x3131 acaba_de_pasar_2 Los brazos por delante, cuatro imagenes
+L 0x314D acaba_de_sacar_2 Y empieza el juego
+L 0x316E va_al_aro_2 Mate o bandeja: hasta la canasta
+L 0x3205 baja_del_aro_2 Hasta el suelo
+L 0x321A saca_2 Elige a quien, y saca
+L 0x328E bota_antes_del_libre_2 Hasta que se decide a tirar
+L 0x32CE tira_el_libre_2 Tres imagenes: solo entra en la segunda
+L 0x3324 tira_de_lejos_2 Desde su propio campo
+L 0x3353 ataca_2 El equipo 2, con el balon en manos de otro companero
+L 0x33A1 defiende_2 El equipo 2, con el balon en manos del otro equipo
+L 0x33C4 defiende_jugando_2 Robar, marcar o ir a por el
+L 0x34EF defiende_la_banda_2 Los sitios contra el saque de banda
+L 0x3502 defiende_el_fondo_2 Los sitios contra el saque de fondo
+L 0x3515 espera_el_libre_2 Quieto en la banda
+L 0x3521 vuelve_a_su_campo_2 A su sitio, un rato
+L 0x353F t_reloj No se pinta: solo lleva el tiempo
+L 0x3544 reloj_a_punto La presentacion, y el tiempo entero en el marcador
+L 0x358C reloj_corre Un segundo cada tres imagenes, y la cuenta de treinta
+L 0x35BE un_segundo_menos Y treinta otra vez, si cambia de equipo
+L 0x3615 cuenta_los_treinta Si llega a cero, 30 SEGUNDOS y saca el otro
+L 0x365D acaba_la_parte DESCANSO, y cambian de campo
+L 0x36C1 acaba_el_partido FINAL
+L 0x36CC quien_gana El cartel del que gana, o el del empate
+L 0x3705 espera_ociosa BC veces 250 pasadas de un bucle vacio
+L 0x3713 t_marca La marca sobre la cabeza de quien lleva cada persona
+L 0x3718 marca_del_1 Sobre el que lleva el jugador 1
+L 0x371E marca_del_2 Sobre el que lleva el jugador 2
+L 0x3724 pon_la_marca Donde esten sus pies; si salta, no se ve
+L 0x7476 anima La animacion IY
+L 0x7480 anima_desde La animacion IY, desde la C
+L 0x7497 guarda_su_sitio Su X y su Y, antes de moverse
+L 0x74AA suma_velocidad Suma la velocidad a la posicion
+L 0x74CB azar Un numero al azar en A
+L 0x74E5 guarda_azar Guarda la semilla nueva y da su byte bajo
+L 0x74EC mezcla_azar Un paso de la cuenta del azar
+L 0x74F6 empieza_postura Pone la primera postura
+L 0x7524 lado_del_balon Acarreo segun a que lado esta el balon
+L 0x7527 resta_x_de Compara HL con la X de la ficha
+L 0x752D resta_x Compara HL y DE
+L 0x753C resta_y_de Compara HL con la Y de la ficha
+L 0x7579 toca_por_x Acarreo si se tocan a lo ancho
+L 0x75BD medidas_para_chocar BC, las del tipo A
+L 0x75D1 tamano_del_tipo Ancho y alto del tipo
+L 0x75E5 a_decimal HL en cinco cifras
+L 0x75EB cifra_10000 Cuenta las decenas de mil
+L 0x75F7 cifra_1000 Cuenta los millares
+L 0x7604 cifra_100 Cuenta las centenas
+L 0x7610 cifra_10 Cuenta las decenas; lo que queda son las unidades
+L 0x763C multiplica HL = A x DE
+L 0x764E extiende BC, C con su signo
+L 0x7655 espera_o_disparo C cincuentavos de segundo, o hasta el disparo
+L 0x765A espera_mientras Un cuadro mas
+L 0x766C mueve_a_todos Recorre las fichas y llama a la rutina de cada una
+L 0x7670 mueve_uno_a_uno Hasta el 0xFF del final
+L 0x7692 mueve_a_uno Su rutina, y despues la de su estado
+L 0x76AB a_su_estado IY, la rutina de su estado, en la tabla del tipo
+L 0x76C2 llama_a_su_rutina Salta a la de IY
+L 0x76D0 salta_hl jp (hl)
+L 0x76DE crea_el_balon Su ficha
+L 0x76E9 crea_desde Las fichas de la lista, desde la numero A
+L 0x76FA crea_una_a_una Hasta el 0xFF
+L 0x770A crea_ficha De los cinco bytes de IX
+L 0x7736 datos_del_tipo IY, los ocho bytes de su tipo
+L 0x7778 mueve_y_pinta Todas las fichas, la ventana y la pantalla
+L 0x7787 mueve_la_ventana Detras del balon
+L 0x77A0 ventana_a_lo_ancho Con sus dos topes
+L 0x7805 ventana_a_lo_alto Con sus dos topes
+L 0x786C pinta_el_cuadro La pista, los jugadores y el aviso
+L 0x7884 pinta_las_fichas De atras adelante
+L 0x7896 pinta_uno_a_uno Los de la lista
+L 0x78B3 ordena_por_y Hace la lista de los que hay, por la Y de los pies
+L 0x78F8 mete_en_orden Mete uno en su sitio de la lista
+L 0x794E pinta_una_ficha Con el color de su equipo, que cambia en la segunda parte
+L 0x7984 dibujo_de_la_ficha HL, el de su tipo y su postura
+L 0x79AB medidas_del_dibujo Ancho, alto y si va sin mascara
+L 0x79EE color_de_la_ficha Uno por tipo
+L 0x79F9 pinta_un_dibujo Si cae dentro de la ventana
+L 0x7A19 recorta_el_dibujo Lo que cae dentro; acarreo si nada
+L 0x7A47 pinta_por_piezas Una figura hecha de varias
+L 0x7A58 pinta_partes_1 Una a una
+L 0x7AB0 sitio_de_la_figura Su X y su Y en el cuadro
+L 0x7AB9 x_en_cuartos La X, de cuatro en cuatro puntos
+L 0x7AC3 recorta_a_la_ventana Por los cuatro lados
+L 0x7ADA recorta_a_lo_ancho Por la izquierda y la derecha
+L 0x7B25 recorta_a_lo_alto Por arriba y por abajo
+L 0x7B70 donde_mira_la_ventana La X y la Y de su esquina
+L 0x7B81 cuadro_a_la_pantalla De la memoria a la VRAM
+L 0x7BD9 dir_cuadro DE, la direccion en el cuadro
+L 0x7C06 dir_vram DE, la direccion de B y C en la pantalla
+L 0x7C24 dir_color_cuadro DE, la direccion en los colores del cuadro
+L 0x7C28 dir_color DE, la direccion de B y C en los colores
+L 0x7C49 desde_donde_se_ve HL, lo que se salta del dibujo por estar fuera
+L 0x7CCE desde_donde_el_color Lo mismo, para los colores
+L 0x7D30 pinta_figura Elige una de las ocho rutinas de pintar
+L 0x7D56 pinta_linea Una linea de la figura
+L 0x7D5F linea_siguiente Una mas abajo
+L 0x7D6F pinta_derecho Con su mascara
+L 0x7D84 pinta_derecho_2 La otra media
+L 0x7D8F copia_de_vram Copia de la VRAM a la memoria
+L 0x7D9A pinta_reves Dado la vuelta
+L 0x7DB5 pinta_reves_2 Dado la vuelta, la otra media
+L 0x7DD1 pinta_claro_derecho El otro equipo: la tinta, a rayas
+L 0x7DDA pinta_e Encima de lo que haya, corrida media celda
+L 0x7DEC pinta_claro_derecho_2 La otra media
+L 0x7E08 pinta_claro_reves Dado la vuelta
+L 0x7E25 pinta_claro_reves_2 Dado la vuelta, la otra media
+L 0x7E43 borra_el_cuadro Los puntos, a cero, y los colores, a rojo oscuro sobre negro
+L 0x7E5B llena_con_la_pila B veces 32 bytes, a golpe de push
+L 0x7E7F pinta_trozo Los puntos y los colores de un trozo de pista
+L 0x7EA2 copia_trozo Linea a linea, saltando dentro de una tira de LDI
+L 0x7EC8 color_igual Todo de un color
+L 0x81F0 la_interrupcion Guarda todo y llama a la rutina 0x0038 de la BIOS
+L 0x8222 gancho Un ret, que 0x8549 quita al empezar
+L 0x8223 cada_cuadro Una cuenta, la musica, y la cuenta atras
+L 0x8230 lee_los_mandos Los de los dos jugadores
+L 0x825A lee_teclas A, las teclas de la lista HL
+L 0x8261 mira_las_teclas Lo mismo, con el teclado ya leido
+L 0x827D palanca_del_1 En lugar de sus teclas
+L 0x8293 palanca_del_2 En lugar de sus teclas
+L 0x82A2 lee_palanca La direccion y el boton de la palanca A
+L 0x82BF suma_direccion Los bits de una direccion de la palanca
+L 0x82D3 esta_pulsada NZ si lo esta la tecla A
+L 0x82DB bit_de_la_tecla HL, su fila; A, su bit
+L 0x82F3 lee_el_teclado Las nueve filas, a la memoria
+L 0x8336 al_registro C al registro A del PSG
+L 0x834F llama_bios La rutina IX de la BIOS
+L 0x8361 a_vram A en la direccion HL de la VRAM
+L 0x84E9 color_del_borde CHGCLR
+L 0x84F6 pon_gancho Los dos ganchos de la interrupcion
+L 0x8518 pon_screen_2 SCREEN 2, con los puntos y los colores borrados
+L 0x8547 quita_el_ret Enciende el gancho, y prepara la tabla de dar la vuelta
+L 0x854F pon_pantalla Colores, SCREEN 2 e interrupciones
+L 0x855A borra_de_a De DE a HL, a cero
+L 0x8568 copia_la_tabla La de dar la vuelta a un byte, a 0x9F00
+L 0x8772 pinta_dibujo_a_pantalla Puntos y colores, en B y C
+L 0x87B7 ocho_colores Ocho lineas del mismo color
+L 0x87E6 copia_salteado A bytes a la VRAM, uno cada ocho
+L 0x8805 pinta_el_marcador El panel de arriba
+L 0x880F colores_de_la_pista El fondo, de color
+L 0x882F llena_un_rectangulo B y C de medidas, con A
+L 0x884A colorea_un_rectangulo B y C de medidas, con A
+L 0x8870 linea_de_abajo HL, la linea siguiente de la pantalla
+L 0x887C escribe_numero HL, con las cifras que siguen a la E
+L 0x888D escribe_cifras Las cifras, hasta el 0xFF
+L 0x88AA pinta_cifra El dibujo, en su sitio de la VRAM
+L 0x88C0 pide_teclas_1 ARRIBA, ABAJO, IZQUIERDA, DERECHA y DISPARO
+L 0x88CF pide_teclas_2 Lo mismo, para el jugador 2
+L 0x8911 espera_una_tecla A, cual
+L 0x8928 espera_que_suelten Todas
+L 0x893C espera_y_suelta Una tecla del menu, y a que la suelten
+L 0x894A teclas_del_menu Los cursores y el disparo
+L 0x8954 nada_4 Un ret: aqui iba algo entre aviso y aviso
+L 0x8955 borra_la_pantalla Puntos y colores
+L 0x8964 borra_vram BC bytes desde DE, a cero
+L 0x8965 llena_vram BC bytes desde DE, con A
+L 0x897F ensenia_cartel El recuadro y el texto de HL
+L 0x898E recuadro_y_texto Uno, y despues el otro
+L 0x89AB pinta_recuadro Sus rectangulos, y su color
+L 0x89C5 un_rectangulo De los que forman el recuadro
+L 0x89DB color_del_recuadro Todo del color que toca
+L 0x89F7 escribe Un texto con sus ordenes, hasta el cero
+L 0x8A1B orden_de_sitio 0xFF: la linea y la columna
+L 0x8A2E escribe_letra La letra A, al doble
+L 0x8A34 busca_letra HL, su dibujo
+L 0x8A3E dibujo_de_letra HL, el dibujo de la letra A
+L 0x8A4F dibujo_de_letra_1 Las letras, detras de las cifras
+L 0x8A5A pinta_al_doble Dieciseis por dieciseis
+L 0x8A87 media_letra La mitad izquierda, al doble y del reves
+L 0x8AA4 otra_media_letra La mitad derecha
+L 0x8AC5 cuenta_los_cuadros Una cuenta atras que nadie pone
+L 0x8AD4 nada_3 Un ret: no hace nada
+L 0x94B1 pon_musica HL, DE y BC, las tres partituras
+L 0x94E6 pon_efecto_libre En el primer canal callado
+L 0x94FC esta_libre Z si el canal A calla
+L 0x950A mira_canal_b El canal B
+L 0x9511 mira_canal_a El canal A
+L 0x9518 pon_canal La partitura HL en el canal A
+L 0x956B toca Un cuadro de musica: los tres canales, y al PSG
+L 0x958E al_psg Tono, volumen y ruido, a los registros
+L 0x960E lleva_canal Un canal: la nota que suena, o la orden siguiente
+L 0x963B mueve_volumen Un paso de la envolvente de volumen
+L 0x96D6 lee_partitura La orden o la nota siguiente
+L 0x96F1 orden_silencio Un silencio de C cuadros
+L 0x96FE nota Su periodo, bajando octavas desde la tabla
+L 0x9727 empieza_la_nota Con sus envolventes desde el principio
+L 0x9763 orden_llama Toca un trozo aparte, y vuelve
+L 0x9773 orden_ruido El periodo del ruido
+L 0x977B sigue_1 A la orden siguiente
+L 0x977E orden_volumen La envolvente de volumen, y su paso
+L 0x9790 orden_tono La envolvente de tono, y su paso
+L 0x97A2 orden_salta La partitura sigue en otro sitio
+L 0x97AE orden_sale Sale de la repeticion en la ultima vuelta
+L 0x97C3 orden_vuelve Vuelve de un trozo; sin trozo, se acaba
+L 0x97DF se_acaba Calla el canal
+L 0x97E8 sigue_tras_orden Guarda por donde va la partitura
+L 0x97F1 guarda_vuelta Guarda DE en la pila del canal
+L 0x9802 orden_repite Empieza una repeticion de B vueltas
+L 0x980D sigue_2 A la orden siguiente
+L 0x980F orden_otra_vez Otra vuelta de la repeticion
+L 0x9824 guarda_cuenta Guarda B en la pila del canal
+L 0x982E saca_cuenta Saca B de la pila del canal
+L 0x9836 guarda_la_pila Por donde va la pila
+L 0x983D orden_con_ruido Ruido en el canal
+L 0x9857 orden_volumen_fijo El volumen con que empiezan las notas
+L 0x9860 orden_sin_ruido Quita el ruido del canal
+L 0x987B orden_fin Se acaba la partitura
+L 0x989D nota_a_periodo El periodo de la nota
+L 0x9A7A pide_la_clave Hasta que se acierta
+L 0x9AD8 cursor_a_la_derecha Si no es el ultimo
+L 0x9AF1 cursor_a_la_izquierda Si no es el primero
+L 0x9B0A cursor_arriba A la primera fila
+L 0x9B24 cursor_abajo A la segunda fila
+L 0x9B3E pon_simbolo El elegido, debajo; y se apunta
+L 0x9B81 mira_la_clave Z si los cuatro son los que tocan
+L 0x9BA8 espera_que_suelte Las teclas de la clave
+L 0x9BB2 pinta_cursor Bajo el simbolo
+L 0x9BBB borra_cursor Lo quita
+L 0x9BC4 sitio_del_simbolo B y C, el elegido
+L 0x9BDF pinta_la_clave Los diez simbolos y el texto
+L 0x9C5C escribe_en_la_clave Un texto
+L 0x9C5F inventa_la_clave Una fila y una columna al azar, y los cuatro simbolos que les tocan
+L 0x9DBF resto C, el resto de dividir DE entre A
+L 0x9DD4 prepara_la_pantalla Borra variables y pone SCREEN 2
+L 0x9DE0 colores_de_la_clave Cian sobre negro
+L 0x9DF4 pinta_simbolo Dos columnas por C lineas
+L 0x9E18 mando_de_la_clave Los cursores y RETURN
+L 0x9E24 escribe_texto Letra a letra, hasta el cero
+L 0x9E52 orden_de_color 1: el color
+L 0x9E5E orden_de_sitio_2 0xFF: la linea y la columna
+L 0x9E71 busca_letra_2 HL, su dibujo
+L 0x9E94 pinta_letra Ocho lineas
+D 0x0100 0x0103 jp_viejo Un salto al cargador que no se usa: el juego entra en 0x0103
+D 0x011F 0x0121 estado La rutina de cada imagen
+D 0x0121 0x0123 cuadro Donde se monta la pantalla: 0xA000
+D 0x0123 0x012B espacio El dibujo del espacio
+D 0x012B 0x017B cifras Del 0 al 9, ocho lineas cada una; en negativo
+D 0x017B 0x024B letras De la A a la Z
+D 0x024B 0x0253 cursor_del_menu El dibujo que va delante de la elegida
+D 0x0BE3 0x0C01 medidas_por_tipo Alto y ancho, para chocar, de los quince tipos
+D 0x0C01 0x0C06 ficha_del_balon Tipo, Y y X
+D 0x0C06 0x0C53 fichas_del_partido Los diez jugadores, las dos canastas, el reloj y las dos marcas: tipo, Y y X
+D 0x0C53 0x0C6B animaciones Cuadros por postura, primera y ultima; de tres en tres, a la derecha y a la izquierda
+D 0x0C6B 0x0C93 sitios_del_salto Donde empieza cada uno: Y y X
+D 0x0C93 0x0CB3 pasos_por_rumbo Lo que se mueve en cada una de las ocho direcciones
+D 0x0CB3 0x0CCB suelto_parejas Dos listas que no mira nadie
+D 0x0CCB 0x0CF3 a_quien_marca La ficha del que le toca a cada uno
+D 0x0CF3 0x0D07 posturas_primera Las posturas de cada jugador en la primera parte
+D 0x0D07 0x0D1B posturas_segunda Y en la segunda: son las mismas
+D 0x0D1B 0x0D43 sitios_de_salida Donde espera cada uno en su campo
+D 0x0D43 0x0DE3 sitios_de_ataque Los ocho sitios de cada uno de los cinco, en ataque
+D 0x0DE3 0x0DEF lineas_de_tres Hasta donde llegan, en los dos campos
+D 0x0DEF 0x0E13 linea_de_fondo La X del borde, segun la Y: la pista esta en perspectiva
+D 0x0E13 0x0E27 libre_ataca_1 Tiro libre del equipo 1: sus cinco sitios
+D 0x0E27 0x0E3B libre_defiende_2 Tiro libre del equipo 1: los cinco del otro
+D 0x0E3B 0x0E4F libre_defiende_1 Tiro libre del equipo 2: los cinco del equipo 1
+D 0x0E4F 0x0E63 libre_ataca_2 Tiro libre del equipo 2: sus cinco sitios
+D 0x0E63 0x0E77 fondo_ataca_1 Saque de fondo del equipo 1: sus cinco sitios
+D 0x0E77 0x0E8B fondo_defiende_2 Saque de fondo del equipo 1: los del otro
+D 0x0E8B 0x0E9F fondo_ataca_2 Saque de fondo del equipo 2: sus cinco sitios
+D 0x0E9F 0x0EB3 fondo_defiende_1 Saque de fondo del equipo 2: los del otro
+D 0x0EB3 0x0EC7 banda_ataca_a Saque de la banda de arriba, a la izquierda: quien saca
+D 0x0EC7 0x0EDB banda_defiende_a Los que defienden
+D 0x0EDB 0x0EEF banda_ataca_b Saque de la banda de arriba, a la derecha: quien saca
+D 0x0EEF 0x0F03 banda_defiende_b Los que defienden
+D 0x0F03 0x0F17 banda_ataca_c Saque de la banda de abajo, a la izquierda: quien saca
+D 0x0F17 0x0F2B banda_defiende_c Los que defienden
+D 0x0F2B 0x0F3F banda_ataca_d Saque de la banda de abajo, a la derecha: quien saca
+D 0x0F3F 0x0F53 banda_defiende_d Los que defienden
+D 0x0F53 0x0F5E teclas_de_los_menus Los cursores y el espacio: que tecla y que bit
+D 0x0F5E 0x0F6D teclas_del_1 Q, A, O, P y espacio; BS abandona y CTRL para
+D 0x0F6D 0x0F78 teclas_del_2 Los cursores y el espacio, el mismo del jugador 1
+D 0x0F78 0x0F92 recuadro_del_menu Cinco rectangulos: linea, columna, medidas y con que
+D 0x0F92 0x0FA9 menu_principal Cinco opciones: su texto y su rutina
+D 0x0FA9 0x0FEB textos_principal JUGADORES, CONTROLES, DIFICULTAD, TIEMPO y PARTIDO
+D 0x0FEB 0x0FFA menu_de_jugadores Tres opciones
+D 0x0FFA 0x1022 textos_de_jugadores JUEGA 1, JUEGAN 2 y MODO DEMO
+D 0x1022 0x102D menu_de_controles Dos opciones
+D 0x102D 0x103C menu_del_jugador_1 Tres opciones
+D 0x103C 0x104B menu_del_jugador_2 Tres opciones
+D 0x104B 0x109C textos_de_controles JUGADOR 1 y 2, TECLADO, JOYSTIK 1 y 2, y REDEFINE
+D 0x109C 0x10AB texto_amateur AMATEUR, del 0 al 3
+D 0x10AB 0x10BA texto_profesional PROFESIONAL, del 4 al 6
+D 0x10BA 0x10C9 texto_nba N B A, del 7 al 9
+D 0x10C9 0x10CF sitio_de_la_dificultad Donde se escribe
+D 0x10CF 0x10E3 cifras_de_la_dificultad Del 0 al 9
+D 0x10E3 0x10EE texto_minutos MINUTOS
+D 0x10EE 0x10F4 sitio_de_los_minutos Donde se escriben
+D 0x10F4 0x1108 cifras_de_los_minutos De 02 a 20
+D 0x1108 0x1112 textos_de_las_teclas Donde esta cada uno
+D 0x1112 0x113F nombres_de_las_teclas ARRIBA, ABAJO, IZQUIERDA, DERECHA y DISPARO
+D 0x113F 0x1159 recuadro_fuera Cinco rectangulos
+D 0x1159 0x1173 recuadro_ancho Cinco rectangulos
+D 0x1173 0x118D recuadro_dobles Cinco rectangulos
+D 0x118D 0x11A7 recuadro_personal Cinco rectangulos
+D 0x11A7 0x11C1 recuadro_descanso Cinco rectangulos
+D 0x11C1 0x11DB recuadro_final Cinco rectangulos
+D 0x11DB 0x1283 textos_de_los_avisos FUERA, CAMPO ATRAS, DOBLES, PERSONAL, DESCANSO, FINAL, los tres del final y 30 SEGUNDOS
+D 0x1283 0x12AB avisos El recuadro y el texto de cada uno
+D 0x19D8 0x19E0 suelto_leer_a Leer el byte A de una tabla; nadie lo llama
+D 0x19E0 0x19EC cuentas_del_paso Lo que queda en X y en Y, y los pasos de la recta
+D 0x21C6 0x21C7 suelto_ret_1 Un ret al que no llega nadie
+D 0x21DB 0x21DC suelto_ret_2 Un ret al que no llega nadie
+D 0x374C 0x374F figura_374C Una figura de 2 piezas
+D 0x374F 0x3759 piezas_374F De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3759 0x375C figura_3759 Una figura de 1 piezas
+D 0x375C 0x3761 piezas_375C De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3761 0x3764 figura_3761 Una figura de 1 piezas
+D 0x3764 0x3769 piezas_3764 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3769 0x376C figura_3769 Una figura de 1 piezas
+D 0x376C 0x3771 piezas_376C De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3771 0x3774 figura_3771 Una figura de 1 piezas
+D 0x3774 0x3779 piezas_3774 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3779 0x377C figura_3779 Una figura de 1 piezas
+D 0x377C 0x3781 piezas_377C De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3781 0x3784 figura_3781 Una figura de 2 piezas
+D 0x3784 0x378E piezas_3784 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x378E 0x3791 figura_378E Una figura de 2 piezas
+D 0x3791 0x379B piezas_3791 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x379B 0x379E figura_379B Una figura de 2 piezas
+D 0x379E 0x37A8 piezas_379E De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x37A8 0x37AB figura_37A8 Una figura de 3 piezas
+D 0x37AB 0x37BA piezas_37AB De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x37BA 0x37BD figura_37BA Una figura de 3 piezas
+D 0x37BD 0x37CC piezas_37BD De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x37CC 0x37CF figura_37CC Una figura de 3 piezas
+D 0x37CF 0x37DE piezas_37CF De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x37DE 0x37E1 figura_37DE Una figura de 2 piezas
+D 0x37E1 0x37EB piezas_37E1 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x37EB 0x37EE figura_37EB Una figura de 2 piezas
+D 0x37EE 0x37F8 piezas_37EE De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x37F8 0x37FB figura_37F8 Una figura de 2 piezas
+D 0x37FB 0x3805 piezas_37FB De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3805 0x3808 figura_3805 Una figura de 2 piezas
+D 0x3808 0x3812 piezas_3808 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3812 0x3815 figura_3812 Una figura de 2 piezas
+D 0x3815 0x381F piezas_3815 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x381F 0x3822 figura_381F Una figura de 2 piezas
+D 0x3822 0x382C piezas_3822 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x382C 0x382F figura_382C Una figura de 2 piezas
+D 0x382F 0x3839 piezas_382F De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3839 0x383C figura_3839 Una figura de 2 piezas
+D 0x383C 0x3846 piezas_383C De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3846 0x3849 figura_3846 Una figura de 2 piezas
+D 0x3849 0x3853 piezas_3849 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3853 0x3856 figura_3853 Una figura de 2 piezas
+D 0x3856 0x3860 piezas_3856 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3860 0x3863 figura_3860 Una figura de 3 piezas
+D 0x3863 0x3872 piezas_3863 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3872 0x3875 figura_3872 Una figura de 3 piezas
+D 0x3875 0x3884 piezas_3875 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3884 0x3887 figura_3884 Una figura de 2 piezas
+D 0x3887 0x3891 piezas_3887 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3891 0x3894 figura_3891 Una figura de 2 piezas
+D 0x3894 0x389E piezas_3894 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x389E 0x38A1 figura_389E Una figura de 2 piezas
+D 0x38A1 0x38AB piezas_38A1 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x38AB 0x38AE figura_38AB Una figura de 2 piezas
+D 0x38AE 0x38B8 piezas_38AE De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x38B8 0x38BB figura_38B8 Una figura de 2 piezas
+D 0x38BB 0x38C5 piezas_38BB De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x38C5 0x38C8 figura_38C5 Una figura de 3 piezas
+D 0x38C8 0x38D7 piezas_38C8 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x38D7 0x38DA figura_38D7 Una figura de 3 piezas
+D 0x38DA 0x38E9 piezas_38DA De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x38E9 0x38EC figura_38E9 Una figura de 3 piezas
+D 0x38EC 0x38FB piezas_38EC De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x38FB 0x38FE figura_38FB Una figura de 2 piezas
+D 0x38FE 0x3908 piezas_38FE De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3908 0x390B figura_3908 Una figura de 2 piezas
+D 0x390B 0x3915 piezas_390B De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3915 0x3918 figura_3915 Una figura de 3 piezas
+D 0x3918 0x3927 piezas_3918 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3927 0x392A figura_3927 Una figura de 3 piezas
+D 0x392A 0x3939 piezas_392A De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3939 0x397B dibujo_3939 Un dibujo de 16 por 16 puntos, con su mascara
+D 0x397B 0x39BD dibujo_397B Un dibujo de 16 por 16 puntos, con su mascara
+D 0x39BD 0x39FF dibujo_39BD Un dibujo de 16 por 16 puntos, con su mascara
+D 0x39FF 0x3A31 dibujo_39FF Un dibujo de 24 por 8 puntos, con su mascara
+D 0x3A31 0x3A34 figura_3A31 Una figura de 2 piezas
+D 0x3A34 0x3A3E piezas_3A34 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3A3E 0x3A41 figura_3A3E Una figura de 2 piezas
+D 0x3A41 0x3A4B piezas_3A41 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3A4B 0x3A4E figura_3A4B Una figura de 2 piezas
+D 0x3A4E 0x3A58 piezas_3A4E De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3A58 0x3A5B figura_3A58 Una figura de 3 piezas
+D 0x3A5B 0x3A6A piezas_3A5B De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3A6A 0x3A6D figura_3A6A Una figura de 3 piezas
+D 0x3A6D 0x3A7C piezas_3A6D De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3A7C 0x3A7F figura_3A7C Una figura de 3 piezas
+D 0x3A7F 0x3A8E piezas_3A7F De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3A8E 0x3A91 figura_3A8E Una figura de 2 piezas
+D 0x3A91 0x3A9B piezas_3A91 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3A9B 0x3A9E figura_3A9B Una figura de 2 piezas
+D 0x3A9E 0x3AA8 piezas_3A9E De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3AA8 0x3AAB figura_3AA8 Una figura de 3 piezas
+D 0x3AAB 0x3ABA piezas_3AAB De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3ABA 0x3ABD figura_3ABA Una figura de 3 piezas
+D 0x3ABD 0x3ACC piezas_3ABD De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3ACC 0x3ACF figura_3ACC Una figura de 2 piezas
+D 0x3ACF 0x3AD9 piezas_3ACF De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3AD9 0x3ADC figura_3AD9 Una figura de 2 piezas
+D 0x3ADC 0x3AE6 piezas_3ADC De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3AE6 0x3AE9 figura_3AE6 Una figura de 2 piezas
+D 0x3AE9 0x3AF3 piezas_3AE9 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3AF3 0x3AF6 figura_3AF3 Una figura de 2 piezas
+D 0x3AF6 0x3B00 piezas_3AF6 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3B00 0x3B03 figura_3B00 Una figura de 3 piezas
+D 0x3B03 0x3B12 piezas_3B03 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3B12 0x3B15 figura_3B12 Una figura de 3 piezas
+D 0x3B15 0x3B24 piezas_3B15 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3B24 0x3B27 figura_3B24 Una figura de 2 piezas
+D 0x3B27 0x3B31 piezas_3B27 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3B31 0x3B34 figura_3B31 Una figura de 2 piezas
+D 0x3B34 0x3B3E piezas_3B34 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3B3E 0x3B41 figura_3B3E Una figura de 2 piezas
+D 0x3B41 0x3B4B piezas_3B41 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3B4B 0x3B4E figura_3B4B Una figura de 2 piezas
+D 0x3B4E 0x3B58 piezas_3B4E De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3B58 0x3B5B figura_3B58 Una figura de 3 piezas
+D 0x3B5B 0x3B6A piezas_3B5B De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3B6A 0x3B6D figura_3B6A Una figura de 3 piezas
+D 0x3B6D 0x3B7C piezas_3B6D De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3B7C 0x3B7F figura_3B7C Una figura de 2 piezas
+D 0x3B7F 0x3B89 piezas_3B7F De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3B89 0x3B8C figura_3B89 Una figura de 2 piezas
+D 0x3B8C 0x3B96 piezas_3B8C De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3B96 0x3B99 figura_3B96 Una figura de 2 piezas
+D 0x3B99 0x3BA3 piezas_3B99 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3BA3 0x3BA6 figura_3BA3 Una figura de 2 piezas
+D 0x3BA6 0x3BB0 piezas_3BA6 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3BB0 0x3BB3 figura_3BB0 Una figura de 3 piezas
+D 0x3BB3 0x3BC2 piezas_3BB3 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3BC2 0x3BC5 figura_3BC2 Una figura de 3 piezas
+D 0x3BC5 0x3BD4 piezas_3BC5 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3BD4 0x3BD7 figura_3BD4 Una figura de 2 piezas
+D 0x3BD7 0x3BE1 piezas_3BD7 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3BE1 0x3BE4 figura_3BE1 Una figura de 2 piezas
+D 0x3BE4 0x3BEE piezas_3BE4 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3BEE 0x3BF1 figura_3BEE Una figura de 2 piezas
+D 0x3BF1 0x3BFB piezas_3BF1 De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3BFB 0x3BFE figura_3BFB Una figura de 2 piezas
+D 0x3BFE 0x3C08 piezas_3BFE De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3C08 0x3C0B figura_3C08 Una figura de 3 piezas
+D 0x3C0B 0x3C1A piezas_3C0B De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3C1A 0x3C1D figura_3C1A Una figura de 3 piezas
+D 0x3C1D 0x3C2C piezas_3C1D De cada pieza: su Y, su X, su X del reves y su dibujo
+D 0x3C2C 0x3C3E dibujo_3C2C Un dibujo de 8 por 8 puntos, con su mascara
+D 0x3C3E 0x3C50 dibujo_3C3E Un dibujo de 8 por 8 puntos, con su mascara
+D 0x3C50 0x3C58 dibujo_3C50 Un dibujo de 8 por 3 puntos, con su mascara
+D 0x3C58 0x3C6C dibujo_3C58 Un dibujo de 24 por 3 puntos, con su mascara
+D 0x3C6C 0x3CDA dibujo_3C6C Un dibujo de 24 por 18 puntos, con su mascara
+D 0x3CDA 0x3D48 dibujo_3CDA Un dibujo de 24 por 18 puntos, con su mascara
+D 0x3D48 0x3DB6 dibujo_3D48 Un dibujo de 24 por 18 puntos, con su mascara
+D 0x3DB6 0x3E2A dibujo_3DB6 Un dibujo de 24 por 19 puntos, con su mascara
+D 0x3E2A 0x3E7C dibujo_3E2A Un dibujo de 16 por 20 puntos, con su mascara
+D 0x3E7C 0x3EF0 dibujo_3E7C Un dibujo de 24 por 19 puntos, con su mascara
+D 0x3EF0 0x3F64 dibujo_3EF0 Un dibujo de 24 por 19 puntos, con su mascara
+D 0x3F64 0x3FD8 dibujo_3F64 Un dibujo de 24 por 19 puntos, con su mascara
+D 0x3FD8 0x4052 dibujo_3FD8 Un dibujo de 24 por 20 puntos, con su mascara
+D 0x4052 0x40C6 dibujo_4052 Un dibujo de 24 por 19 puntos, con su mascara
+D 0x40C6 0x4128 dibujo_40C6 Un dibujo de 24 por 16 puntos, con su mascara
+D 0x4128 0x419C dibujo_4128 Un dibujo de 24 por 19 puntos, con su mascara
+D 0x419C 0x4216 dibujo_419C Un dibujo de 24 por 20 puntos, con su mascara
+D 0x4216 0x427E dibujo_4216 Un dibujo de 24 por 17 puntos, con su mascara
+D 0x427E 0x42F2 dibujo_427E Un dibujo de 24 por 19 puntos, con su mascara
+D 0x42F2 0x43B4 dibujo_42F2 Un dibujo de 24 por 32 puntos, con su mascara
+D 0x43B4 0x4476 dibujo_43B4 Un dibujo de 24 por 32 puntos, con su mascara
+D 0x4476 0x4538 dibujo_4476 Un dibujo de 24 por 32 puntos, con su mascara
+D 0x4538 0x461E dibujo_4538 Un dibujo de 24 por 38 puntos, con su mascara
+D 0x461E 0x46DA dibujo_461E Un dibujo de 24 por 31 puntos, con su mascara
+D 0x46DA 0x4790 dibujo_46DA Un dibujo de 24 por 30 puntos, con su mascara
+D 0x4790 0x4852 dibujo_4790 Un dibujo de 24 por 32 puntos, con su mascara
+D 0x4852 0x490E dibujo_4852 Un dibujo de 24 por 31 puntos, con su mascara
+D 0x490E 0x497C dibujo_490E Un dibujo de 24 por 18 puntos, con su mascara
+D 0x497C 0x49EA dibujo_497C Un dibujo de 24 por 18 puntos, con su mascara
+D 0x49EA 0x4A58 dibujo_49EA Un dibujo de 24 por 18 puntos, con su mascara
+D 0x4A58 0x4ACC dibujo_4A58 Un dibujo de 24 por 19 puntos, con su mascara
+D 0x4ACC 0x4B40 dibujo_4ACC Un dibujo de 24 por 19 puntos, con su mascara
+D 0x4B40 0x4BA2 dibujo_4B40 Un dibujo de 24 por 16 puntos, con su mascara
+D 0x4BA2 0x4C16 dibujo_4BA2 Un dibujo de 24 por 19 puntos, con su mascara
+D 0x4C16 0x4C8A dibujo_4C16 Un dibujo de 24 por 19 puntos, con su mascara
+D 0x4C8A 0x4D04 dibujo_4C8A Un dibujo de 24 por 20 puntos, con su mascara
+D 0x4D04 0x4D6C dibujo_4D04 Un dibujo de 24 por 17 puntos, con su mascara
+D 0x4D6C 0x4DD4 dibujo_4D6C Un dibujo de 24 por 17 puntos, con su mascara
+D 0x4DD4 0x4E48 dibujo_4DD4 Un dibujo de 24 por 19 puntos, con su mascara
+D 0x4E48 0x4EC2 dibujo_4E48 Un dibujo de 24 por 20 puntos, con su mascara
+D 0x4EC2 0x4F30 dibujo_4EC2 Un dibujo de 24 por 18 puntos, con su mascara
+D 0x4F30 0x4F9E dibujo_4F30 Un dibujo de 24 por 18 puntos, con su mascara
+D 0x4F9E 0x500C dibujo_4F9E Un dibujo de 24 por 18 puntos, con su mascara
+D 0x500C 0x5080 dibujo_500C Un dibujo de 24 por 19 puntos, con su mascara
+D 0x5080 0x50FA dibujo_5080 Un dibujo de 24 por 20 puntos, con su mascara
+D 0x50FA 0x516E dibujo_50FA Un dibujo de 24 por 19 puntos, con su mascara
+D 0x516E 0x51E2 dibujo_516E Un dibujo de 24 por 19 puntos, con su mascara
+D 0x51E2 0x525C dibujo_51E2 Un dibujo de 24 por 20 puntos, con su mascara
+D 0x525C 0x52D0 dibujo_525C Un dibujo de 24 por 19 puntos, con su mascara
+D 0x52D0 0x5332 dibujo_52D0 Un dibujo de 24 por 16 puntos, con su mascara
+D 0x5332 0x538E dibujo_5332 Un dibujo de 24 por 15 puntos, con su mascara
+D 0x538E 0x5408 dibujo_538E Un dibujo de 24 por 20 puntos, con su mascara
+D 0x5408 0x5482 dibujo_5408 Un dibujo de 24 por 20 puntos, con su mascara
+D 0x5482 0x54EA dibujo_5482 Un dibujo de 24 por 17 puntos, con su mascara
+D 0x54EA 0x5552 dibujo_54EA Un dibujo de 24 por 17 puntos, con su mascara
+D 0x5552 0x55BA dibujo_5552 Un dibujo de 24 por 17 puntos, con su mascara
+D 0x55BA 0x562E dibujo_55BA Un dibujo de 24 por 19 puntos, con su mascara
+D 0x562E 0x56A8 dibujo_562E Un dibujo de 24 por 20 puntos, con su mascara
+D 0x56A8 0x571C dibujo_56A8 Un dibujo de 24 por 19 puntos, con su mascara
+D 0x571C 0x5796 dibujo_571C Un dibujo de 24 por 20 puntos, con su mascara
+D 0x5796 0x5810 dibujo_5796 Un dibujo de 24 por 20 puntos, con su mascara
+D 0x5810 0x588A dibujo_5810 Un dibujo de 24 por 20 puntos, con su mascara
+D 0x588A 0x58EC dibujo_588A Un dibujo de 24 por 16 puntos, con su mascara
+D 0x58EC 0x594E dibujo_58EC Un dibujo de 24 por 16 puntos, con su mascara
+D 0x594E 0x59C8 dibujo_594E Un dibujo de 24 por 20 puntos, con su mascara
+D 0x59C8 0x5A42 dibujo_59C8 Un dibujo de 24 por 20 puntos, con su mascara
+D 0x5A42 0x5B04 dibujo_5A42 Un dibujo de 24 por 32 puntos, con su mascara
+D 0x5B04 0x5BC6 dibujo_5B04 Un dibujo de 24 por 32 puntos, con su mascara
+D 0x5BC6 0x5C2E dibujo_5BC6 Un dibujo de 24 por 17 puntos, con su mascara
+D 0x5C2E 0x5C96 dibujo_5C2E Un dibujo de 24 por 17 puntos, con su mascara
+D 0x5C96 0x5CFE dibujo_5C96 Un dibujo de 24 por 17 puntos, con su mascara
+D 0x5CFE 0x5D72 dibujo_5CFE Un dibujo de 24 por 19 puntos, con su mascara
+D 0x5D72 0x5DE0 dibujo_5D72 Un dibujo de 24 por 18 puntos, con su mascara
+D 0x5DE0 0x5E54 dibujo_5DE0 Un dibujo de 24 por 19 puntos, con su mascara
+D 0x5E54 0x5ECE dibujo_5E54 Un dibujo de 24 por 20 puntos, con su mascara
+D 0x5ECE 0x5F3C dibujo_5ECE Un dibujo de 24 por 18 puntos, con su mascara
+D 0x5F3C 0x5FB6 dibujo_5F3C Un dibujo de 24 por 20 puntos, con su mascara
+D 0x5FB6 0x601E dibujo_5FB6 Un dibujo de 24 por 17 puntos, con su mascara
+D 0x601E 0x6080 dibujo_601E Un dibujo de 24 por 16 puntos, con su mascara
+D 0x6080 0x60EE dibujo_6080 Un dibujo de 24 por 18 puntos, con su mascara
+D 0x60EE 0x6168 dibujo_60EE Un dibujo de 24 por 20 puntos, con su mascara
+D 0x6168 0x6224 dibujo_6168 Un dibujo de 24 por 31 puntos, con su mascara
+D 0x6224 0x62E0 dibujo_6224 Un dibujo de 24 por 31 puntos, con su mascara
+D 0x62E0 0x63A5 dibujo_62E0 Un trozo de la pista: 48 por 32 puntos, y sus colores
+D 0x63A5 0x63E2 dibujo_63A5 Un trozo de la pista: 8 por 56 puntos, y sus colores
+D 0x63E2 0x646D dibujo_63E2 Un trozo de la pista: 24 por 40 puntos, y sus colores
+D 0x646D 0x64F8 dibujo_646D Un trozo de la pista: 24 por 40 puntos, y sus colores
+D 0x64F8 0x6515 dibujo_64F8 Un trozo de la pista: 24 por 8 puntos, y sus colores
+D 0x6515 0x657A dibujo_6515 Un trozo de la pista: 96 por 8 puntos, y sus colores
+D 0x657A 0x65DF dibujo_657A Un trozo de la pista: 96 por 8 puntos, y sus colores
+D 0x65DF 0x6634 dibujo_65DF Un trozo de la pista: 80 por 8 puntos, y sus colores
+D 0x6634 0x6689 dibujo_6634 Un trozo de la pista: 80 por 8 puntos, y sus colores
+D 0x6689 0x66EE dibujo_6689 Un trozo de la pista: 96 por 8 puntos, y sus colores
+D 0x66EE 0x66FB dibujo_66EE Un trozo de la pista: 8 por 8 puntos, y sus colores
+D 0x66FB 0x6708 dibujo_66FB Un trozo de la pista: 8 por 8 puntos, y sus colores
+D 0x6708 0x6715 dibujo_6708 Un trozo de la pista: 8 por 8 puntos, y sus colores
+D 0x6715 0x675A dibujo_6715 Un trozo de la pista: 16 por 32 puntos, y sus colores
+D 0x675A 0x676F dibujo_675A Un trozo de la pista: 16 por 8 puntos, y sus colores
+D 0x676F 0x67B4 dibujo_676F Un trozo de la pista: 16 por 32 puntos, y sus colores
+D 0x67B4 0x67E1 dibujo_67B4 Un trozo de la pista: 40 por 8 puntos, y sus colores
+D 0x67E1 0x680E dibujo_67E1 Un trozo de la pista: 40 por 8 puntos, y sus colores
+D 0x680E 0x6873 dibujo_680E Un trozo de la pista: 24 por 32 puntos, y sus colores
+D 0x6873 0x68B8 dibujo_6873 Un trozo de la pista: 16 por 32 puntos, y sus colores
+D 0x68B8 0x68CD dibujo_68B8 Un trozo de la pista: 16 por 8 puntos, y sus colores
+D 0x68CD 0x6912 dibujo_68CD Un trozo de la pista: 16 por 32 puntos, y sus colores
+D 0x6912 0x6977 dibujo_6912 Un trozo de la pista: 24 por 32 puntos, y sus colores
+D 0x6977 0x6984 dibujo_6977 Un trozo de la pista: 8 por 8 puntos, y sus colores
+D 0x6984 0x69AC dibujo_6984 Un trozo de la pista: 16 por 16 puntos, y sus colores
+D 0x69AC 0x6A2E dibujo_69AC Un trozo de la pista: 16 por 56 puntos, y sus colores
+D 0x6A2E 0x6A56 dibujo_6A2E Un trozo de la pista: 16 por 16 puntos, y sus colores
+D 0x6A56 0x6AD8 dibujo_6A56 Un trozo de la pista: 16 por 56 puntos, y sus colores
+D 0x6AD8 0x6B5D dibujo_6AD8 Un trozo de la pista: 64 por 16 puntos, y sus colores
+D 0x6B5D 0x6BE2 dibujo_6B5D Un trozo de la pista: 64 por 16 puntos, y sus colores
+D 0x6BE2 0x6C0A dibujo_6BE2 Un trozo de la pista: 16 por 16 puntos, y sus colores
+D 0x6C0A 0x6C9E dibujo_6C0A Un trozo de la pista: 64 por 16 puntos, y sus colores
+D 0x6C9E 0x6CC3 dibujo_6C9E Un trozo de la pista: 16 por 16 puntos, y sus colores
+D 0x6CC3 0x6D28 dibujo_6CC3 Un trozo de la pista: 96 por 8 puntos, y sus colores
+D 0x6D28 0x6E14 dibujo_del_menu_1 El de arriba a la izquierda: trece columnas por dieciseis lineas, y los colores
+D 0x6E14 0x6F00 dibujo_del_menu_2 El de arriba a la derecha
+D 0x6F00 0x6F0C listas_de_la_pista La de cada trozo de 256 puntos
+D 0x6F0C 0x7213 trozos_de_la_pista Cada uno: que dibujo, su X y su Y
+D 0x7213 0x7432 que_trozos_se_ven Tres listas: cuantos, y donde esta cada uno
+D 0x7432 0x7476 dibujos_de_la_pista Donde esta cada dibujo
+D 0x7539 0x753C suelto_y_del_balon Comparar con la Y del balon; nadie lo llama
+D 0x7545 0x7579 suelto_hacia_el_balon Andar hacia el balon, en los dos ejes; nadie lo llama
+D 0x759B 0x75BD suelto_toca_por_y Lo mismo que 0x7579, a lo alto; nadie lo llama
+D 0x762F 0x763C suelto_entre_ocho HL entre ocho; nadie lo llama
+D 0x76D1 0x76DE suelto_su_estado Solo la rutina de su estado; nadie lo llama
+D 0x7746 0x7747 suelto_ret_3 Un ret al que no llega nadie
+D 0x7747 0x7762 ventana Donde esta la ventana, y sus topes
+D 0x7762 0x7764 la_pista Donde estan las listas de la pista
+D 0x7764 0x776C ventana_resto Lo demas de la ventana, que no se usa
+D 0x776C 0x776E lista_de_fichas La que se crea al empezar
+D 0x776E 0x7778 ventana_en_la_pantalla Donde cae, y sus medidas
+D 0x7BFC 0x7C06 suelto_en_la_ventana Sumar el sitio de la ventana; nadie lo llama
+D 0x7C26 0x7C28 suelto_salto Un salto a lo que sigue
+D 0x7D20 0x7D30 pintores Las ocho rutinas de pintar: del derecho o del reves, un equipo u otro, y desde que media columna
+D 0x7EDE 0x7EE5 suelto_ldi Llamar a la tira de LDI; nadie lo llama
+D 0x7EE5 0x7F26 tira_de_ldi Treinta y dos LDI y un ret: se entra segun cuantos hacen falta
+D 0x7F26 0x7FA6 tipos Los dieciseis tipos, ocho bytes: la rutina de siempre, la tabla de rutinas por estado y la de posturas
+D 0x7FA6 0x7FEA estados Las rutinas de cada estado, tipo por tipo
+D 0x7FEA 0x81CA posturas_de_jugador 48 posturas por cinco direcciones; el bit 15 les da la vuelta
+D 0x81CA 0x81E0 otras_posturas El balon, las dos redes, y la marca
+D 0x81E0 0x81F0 colores_por_tipo Un color por tipo, que aqui es siempre el mismo
+D 0x8215 0x8222 suelto_quita_gancho Dejar la interrupcion como estaba; nadie lo llama
+D 0x829E 0x82A2 suelto_palanca Leer la palanca 1; nadie lo llama
+D 0x82CB 0x82D3 palancas Que mando vale cada direccion de la palanca
+D 0x831B 0x8324 filas_del_teclado Las nueve que se leen
+D 0x8324 0x832E teclado Como estaban
+D 0x832E 0x8336 bits Un bit por tecla
+D 0x833E 0x834F suelto_silencio Los registros del PSG, a cero; nadie lo llama
+D 0x8374 0x84E9 suelto_ranuras Copiar a la VRAM, y una copia de las rutinas de la BIOS para otras ranuras; nadie lo llama
+D 0x8574 0x8772 relleno_1 Los colores del cuadro, de 0x84E8 a 0x8768: al empezar a pintar se borran tambien las rutinas del arranque
+D 0x8869 0x8870 suelto_suma_32 BC mas 32; nadie lo llama
+D 0x8AD5 0x8F12 variables Las del juego, y las fichas; en la cinta, casi todo 0xFF
+D 0x8F12 0x9394 marcador El panel de arriba: treinta y dos columnas por treinta y dos lineas, y los colores
+D 0x9394 0x9494 tabla_del_reves Cada byte, del reves; se copia a 0x9F00
+D 0x9494 0x94B0 ordenes_de_musica Las catorce rutinas
+D 0x94B0 0x94B1 sin_envolvente Una envolvente vacia
+D 0x9885 0x989D periodos Las doce notas de la octava mas grave
+D 0x98AE 0x98B7 octavas Donde empieza cada una
+D 0x98B7 0x9941 canales Los tres canales y sus pilas
+D 0x9941 0x9972 musica_a La primera voz
+D 0x9972 0x999D musica_b La segunda voz
+D 0x999D 0x99C9 musica_c La tercera voz
+D 0x99C9 0x99E5 musica_trozos Las envolventes de las tres voces
+D 0x99E5 0x99E7 silencio Nada
+D 0x99E7 0x99F9 sonido_bote El balon contra el suelo
+D 0x99F9 0x9A11 sonido_aro El balon da en el aro
+D 0x9A11 0x9A31 sonido_canasta El balon entra
+D 0x9A31 0x9A5D sonido_publico La red, y el principio
+D 0x9A5D 0x9A67 sonido_silbato El arbitro
+D 0x9A67 0x9A7A sonido_robo Al quitar el balon
+D 0x9D12 0x9D16 cursores_de_la_clave El que se ve y el que borra
+D 0x9D16 0x9D2A simbolos Donde esta cada uno
+D 0x9D2A 0x9D52 sitios_de_los_simbolos Dos filas de cinco
+D 0x9D52 0x9D62 clave El cursor, cuantos van, la fila, la columna, los cuatro que tocan y los cuatro puestos
+D 0x9D62 0x9DBF textos_de_la_clave INTRODUZCA LA CLAVE DE ACCESO, FILA, COLUMNA y USE LAS TECLAS DEL CURSOR
+D 0x9E9A 0x9E9D sitio_del_texto Donde va la letra, y su color
+D 0x9E9D 0x9EA8 teclas_de_la_clave Los cursores y RETURN
+D 0x9EA8 0x9FFC dibujos_de_los_simbolos Diez, de dos columnas por dieciseis lineas; los pisa el cuadro
+D 0x9FFC 0xA00C dibujos_del_cursor La raya, y la raya borrada
+D 0xA00C 0xB000 relleno_2 Sin usar en la cinta; despues, el cuadro
+C 0x0291 aqui no hay nada que hacer
+C 0x0411 por debajo de la primera: a la ultima
+C 0x04FB no baja de cero: mira si se pasa
+C 0x15F7 mismo signo: decide la resta
+C 0x15FA el signo, al acarreo
+C 0x21DA aqui habia algo antes de pintar
+C 0x21DC las canastas solo tienen estados
+C 0x220A en este estado, la red no hace nada
+C 0x220B las canastas solo tienen estados
+C 0x2239 en este estado, la red no hace nada
+C 0x77AF el balon queda a la izquierda de donde se le quiere
+C 0x77F5 no llega al tope: vale
+C 0x7814 el balon queda por encima de donde se le quiere
+C 0x785C no llega al tope: vale
+C 0x7AE4 empieza dentro: mira la derecha
+C 0x7B2F empieza dentro: mira lo de abajo
+C 0x7DB0 otra media columna, con la otra rutina
+C 0x7DE7 otra media columna, con la otra rutina
+C 0x7E20 otra media columna, con la otra rutina
+C 0x8222 se quita en 0x8549, y entonces sigue en cada_cuadro
+C 0x8954 aqui iba algo entre aviso y aviso
+C 0x8AD4 el sitio del quinto byte del gancho
+C 0x96E3 por 2: cada orden es una direccion
+C 0x2ACC tope de la cuenta: 6
+C 0x33CF tope de la cuenta: 6
+C 0x204E quien tira: el MSX, el jugador 1 o el 2
+C 0x206C 16 de cada 256: uno de cada dieciseis
+C 0x2086 el balon tiene que salir desde lo mas alto del salto
+C 0x20B4 a una persona solo se le pide eso: soltarlo en lo mas alto
+C 0x20A9 150 de cada 256
+C 0x20C5 150 de cada 256
+C 0x2AF1 25 de cada 256 son PERSONAL
+C 0x1E60 0x8C3D no la escribe nadie: nunca vale 2
+C 0x27B6 donde esta el balon: tiro del 1
+C 0x2A31 donde esta el balon: tiro del 1
+C 0x2B60 el mando vale
+C 0x30B5 donde esta el balon: tiro del 2
+C 0x3330 donde esta el balon: tiro del 2
+C 0x3463 el mando vale
